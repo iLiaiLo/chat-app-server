@@ -70,7 +70,7 @@ IMG_DEST=http://localhost:<PORT>/public/
 
 ## API Design
 
-[api-design.html](docs/architecture/api-design/api-design.html)
+[api-design.html](docs/architecture/api-design/api_design.html)
 
 ## Database Design
 
@@ -78,4 +78,4 @@ IMG_DEST=http://localhost:<PORT>/public/
 
 ## System Design
 
-[system-design.html](docs/architecture/system-design/syatem-design.html)
+[system-design.html](docs/architecture/system-design/system_design.html)
