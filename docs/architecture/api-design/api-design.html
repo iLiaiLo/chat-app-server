@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat App API Design</title>
+    <style>
+      body {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 32px;
+        font-family: Arial, sans-serif;
+        line-height: 1.5;
+        color: #1f2937;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #111827;
+      }
+      section {
+        margin-bottom: 32px;
+        padding: 20px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+      }
+      .endpoint {
+        margin-bottom: 24px;
+        padding: 16px;
+        border-radius: 8px;
+      }
+      .endpoint.post {
+        background: #ffedd5;
+      }
+      .endpoint.get {
+        background: #dcfce7;
+      }
+      .endpoint.post h3 code {
+        background: #ea580c;
+        color: #ffffff;
+      }
+      .endpoint.get h3 code {
+        background: #16a34a;
+        color: #ffffff;
+      }
+      code {
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: #f3f4f6;
+      }
+      pre {
+        padding: 16px;
+        overflow-x: auto;
+        border-radius: 6px;
+        background: #111827;
+        color: #f9fafb;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Chat App API Design</h1>
+
+    <section>
+      <h2>Authentication</h2>
+
+      <div class="endpoint post">
+        <h3><code>POST /api/auth/signup</code></h3>
+        <p><strong>Description:</strong> Signup</p>
+        <p><strong>Body:</strong></p>
+        <pre>
+{
+  "username": "string",
+  "email": "string",
+  "password": "string",
+  "confirmPassword": "string"
+}</pre
+        >
+      </div>
+
+      <div class="endpoint post">
+        <h3><code>POST /api/auth/login</code></h3>
+        <p><strong>Description:</strong> Login</p>
+        <p><strong>Body:</strong></p>
+        <pre>
+{
+  "username": "string",
+  "password": "string"
+}</pre
+        >
+      </div>
+
+      <div class="endpoint post">
+        <h3><code>POST /api/auth/logout</code></h3>
+        <p><strong>Description:</strong> Logout</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>User</h2>
+
+      <div class="endpoint post">
+        <h3><code>POST /api/user/upload</code></h3>
+        <p><strong>Description:</strong> Upload avatar image</p>
+        <p><strong>Body:</strong></p>
+        <pre>
+{
+  "avatar": "string"
+}</pre
+        >
+        <p><code>avatar</code> is an image URL.</p>
+      </div>
+
+      <div class="endpoint get">
+        <h3><code>GET /api/user/profile</code></h3>
+        <p><strong>Description:</strong> Get user profile</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Messages</h2>
+
+      <div class="endpoint get">
+        <h3><code>GET /api/messages</code></h3>
+        <p><strong>Description:</strong> Get user messages</p>
+        <p><strong>Query parameters:</strong></p>
+        <pre>
+{
+  "receiverId": "string",
+  "cursor": "string",
+  "limit": "integer"
+}</pre
+        >
+      </div>
+
+      <div class="endpoint post">
+        <h3><code>POST /api/messages/send</code></h3>
+        <p><strong>Description:</strong> Send a message to a specific user</p>
+        <p><strong>Body:</strong></p>
+        <pre>
+{
+  "senderName": "string",
+  "receiverId": "string",
+  "message": "string"
+}</pre
+        >
+      </div>
+    </section>
+
+    <section>
+      <h2>Users</h2>
+
+      <div class="endpoint get">
+        <h3><code>GET /api/users</code></h3>
+        <p><strong>Description:</strong> Get users data</p>
+        <p><strong>Query parameters:</strong></p>
+        <pre>
+{
+  "username": "string",
+  "userToFind": "string",
+  "limit": "integer"
+}</pre
+        >
+      </div>
+    </section>
+  </body>
+</html>

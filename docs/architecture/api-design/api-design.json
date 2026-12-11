@@ -1,0 +1,79 @@
+{
+  "name": "Chat App API",
+  "authentication": [
+    {
+      "method": "POST",
+      "path": "/api/auth/signup",
+      "description": "Signup",
+      "body": {
+        "username": "string",
+        "email": "string",
+        "password": "string",
+        "confirmPassword": "string"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "description": "Login",
+      "body": {
+        "username": "string",
+        "password": "string"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "description": "Logout"
+    }
+  ],
+  "user": [
+    {
+      "method": "POST",
+      "path": "/api/user/upload",
+      "description": "Upload avatar image",
+      "body": {
+        "avatar": "image URL"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/user/profile",
+      "description": "Get user profile"
+    }
+  ],
+  "messages": [
+    {
+      "method": "GET",
+      "path": "/api/messages",
+      "description": "Get user messages",
+      "query": {
+        "receiverId": "string",
+        "cursor": "string",
+        "limit": "integer"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/messages/send",
+      "description": "Send messages to specific user",
+      "body": {
+        "senderName": "string",
+        "receiverId": "string",
+        "message": "string"
+      }
+    }
+  ],
+  "users": [
+    {
+      "method": "GET",
+      "path": "/api/users",
+      "description": "Get users data",
+      "query": {
+        "username": "string",
+        "userToFind": "string",
+        "limit": "integer"
+      }
+    }
+  ]
+}
