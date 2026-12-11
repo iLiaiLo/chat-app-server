@@ -70,12 +70,12 @@ IMG_DEST=http://localhost:<PORT>/public/
 
 ## API Design
 
-[api-design.html](docs/architecture/api-design/api_design.html)
+[api_design.html](docs/architecture/api-design/api_design.html)
 
 ## Database Design
 
-[database-design.html](docs/architecture/database-design/database_design.html)
+[database_design.html](docs/architecture/database-design/database_design.html)
 
 ## System Design
 
-[system-design.html](docs/architecture/system-design/system_design.html)
+[system_design.html](docs/architecture/system-design/system_design.html)
