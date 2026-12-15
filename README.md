@@ -22,7 +22,7 @@ Chat App is a real-time messaging application that provides user authentication,
 
 2. Create a `.env` file in the project root and configure the variables listed below.
 3. Create or provide a PostgreSQL database that can be reached by `CONNECTION_STRING`. The application creates its schema and tables when it starts.
-4. Create /public folder in the project root
+4. Create /public folder in the project root to store images
 5. Start the development server:
 
    ```bash
